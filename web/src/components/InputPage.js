@@ -32,7 +32,7 @@ function InputPage({ onSubmit }) {
 
   return (
     <div className="page-container input-page">
-      <h2>정보 입력</h2>
+      <h2>기본 정보 입력</h2>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="nickname">닉네임:</label>
@@ -40,7 +40,7 @@ function InputPage({ onSubmit }) {
         </div>
         <div className="form-group image-upload-group">
           <div>
-            <label>사진 1 (얼굴 위주):</label>
+            <label>얼굴과 상반신이 나온 사진을 첨부해주세요.</label>
             <input
               type="file"
               accept="image/*"
@@ -51,7 +51,7 @@ function InputPage({ onSubmit }) {
             {preview1 && <img src={preview1} alt="Preview 1" className="image-preview" />}
           </div>
           <div>
-            <label>사진 2 (전신 또는 상반신 옷 포함):</label>
+            <label>A4용지를 들고 찍은 사진을 첨부해주세요.</label>
             <input
               type="file"
               accept="image/*"
