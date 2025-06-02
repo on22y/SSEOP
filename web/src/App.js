@@ -7,14 +7,12 @@ import './App.css';
 
 // 중요: 이 API_ENDPOINT는 ngrok 실행 시마다 변경될 수 있습니다.
 // ngrok 실행 후 터미널에 나오는 Forwarding 주소로 업데이트해주세요.
-const API_ENDPOINT = 'https://a78c-210-178-1-5.ngrok-free.app/api/get_personal_and_clothes_tone';
-// 예시: const API_ENDPOINT = "https://f32b-xxxx-xxxx.ngrok-free.app/api/get_personal_and_clothes_tone";
+const API_ENDPOINT = 'https://a78c-210-178-1-5.ngrok-free.app/api/get_personal_and_clothes_tone'; // 실제 사용하시는 URL로 변경
+// 예시: const API_ENDPOINT = "https://YOUR_NGROK_SUBDOMAIN.ngrok-free.app/api/get_personal_and_clothes_tone";
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('input'); // 'input', 'result', 'styleCheckResult'
+  const [currentPage, setCurrentPage] = useState('input');
   const [nickname, setNickname] = useState('');
-  // const [image1, setImage1] = useState(null); // 파일 객체 자체는 이제 직접 관리 안 함
-  // const [image2, setImage2] = useState(null);
   const [apiResponse, setApiResponse] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -31,9 +29,9 @@ function App() {
     setNickname(nick);
 
     const formData = new FormData();
-    formData.append('nickname', nick); // FastAPI에서는 현재 이 값을 사용하지 않지만, 필요하다면 추가
-    formData.append('selfie_file', img1File); // FastAPI의 'selfie_file'과 일치
-    formData.append('paper_file', img2File); // FastAPI의 'paper_file'과 일치
+    formData.append('nickname', nick);
+    formData.append('selfie_file', img1File);
+    formData.append('paper_file', img2File);
 
     try {
       console.log('Sending request to:', API_ENDPOINT);
@@ -41,7 +39,7 @@ function App() {
         method: 'POST',
         body: formData,
         headers: {
-          'ngrok-skip-browser-warning': 'true', // ngrok 경고 페이지 스킵
+          'ngrok-skip-browser-warning': 'true',
         },
       });
 
@@ -53,28 +51,41 @@ function App() {
         throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
       }
 
-      // FastAPI에서 PlainTextResponse로 "봄웜,가을웜" 형태의 문자열을 반환한다고 가정
       const responseText = await response.text();
-      console.log('API Response Text:', responseText);
-      const [personalColor, clothesColorTone] = responseText.split(',');
+      console.log('API Response Text (raw):', `"${responseText}"`); // 원본 텍스트 확인
 
-      if (!personalColor || !clothesColorTone) {
+      const parts = responseText.split(',');
+      // parts.length가 2인지, 각 요소가 존재하는지 더 안전하게 확인
+      if (parts.length !== 2 || !parts[0] || !parts[1]) {
+        console.error('API 응답 분리 실패:', parts);
         throw new Error('API 응답 형식이 올바르지 않습니다. (예: 봄웜,가을웜)');
       }
 
-      // API 응답 구조에 맞춰서 아래 객체를 구성해야 합니다.
-      // 현재는 최소한의 정보로 구성, 실제 API 응답에 맞춰 확장 필요
+      const personalColor = parts[0].trim();
+      const clothesColorTone = parts[1].trim();
+
+      // isMatch 변수를 여기서 선언하고 계산합니다.
+      const pColorLower = personalColor.toLowerCase();
+      const cColorLower = clothesColorTone.toLowerCase();
+      const isMatch = pColorLower === cColorLower;
+
+      // 디버깅 로그: isMatch 계산 후
+      console.log(
+        `Comparing: "${pColorLower}" (from "${personalColor}") with "${cColorLower}" (from "${clothesColorTone}") -> Result: ${isMatch}`
+      );
+      console.log('Value for clothes_personal_color_match will be:', isMatch);
+
       const mockApiResponse = {
-        personal_color: personalColor.trim(), // 예: "봄웜"
-        // clothes_color_name: "API에서 받아와야 함", // 옷 색상 이름 (현재 API는 톤만 반환)
-        clothes_personal_color_match: personalColor.trim() === clothesColorTone.trim(), // 직접 비교
-        recommended_colors_image_url: `https://via.placeholder.com/300x150/text=${personalColor.trim()}+Colors`, // 임시 이미지
-        example_image_good_match_url: 'https://via.placeholder.com/200x200/text=Good+Match+Example', // 임시
-        example_image_bad_match_url: 'https://via.placeholder.com/200x200/text=Bad+Match+Example', // 임시
+        personal_color: personalColor, // trim된 값 사용
+        clothes_personal_color_match: isMatch, // 여기서 계산된 isMatch 사용 (toLowerCase 비교 결과)
+        recommended_colors_image_url: `https://via.placeholder.com/300x150/text=${personalColor}+Colors`,
+        example_image_good_match_url: 'https://via.placeholder.com/200x200/text=Good+Match+Example',
+        example_image_bad_match_url: 'https://via.placeholder.com/200x200/text=Bad+Match+Example',
         message_good_match: '당신의 퍼스널컬러대로 잘 입으셨네요!',
         message_bad_match: '당신의 퍼스널컬러와 매칭이 안됩니다! 어울리는 색상과 옷을 추천해드릴게요.',
       };
 
+      console.log('mockApiResponse to be set:', mockApiResponse);
       setApiResponse(mockApiResponse);
       setCurrentPage('result');
     } catch (err) {
@@ -89,7 +100,6 @@ function App() {
     if (resultPageRef.current) {
       html2canvas(resultPageRef.current, { useCORS: true, allowTaint: true })
         .then((canvas) => {
-          // allowTaint 추가
           const image = canvas.toDataURL('image/png');
           const link = document.createElement('a');
           link.href = image;
@@ -151,17 +161,21 @@ function App() {
           />
         )}
 
-        {currentPage === 'styleCheckResult' && apiResponse && (
-          <StyleCheckResultPage
-            personalColor={apiResponse.personal_color}
-            clothesMatch={apiResponse.clothes_personal_color_match}
-            messageGood={apiResponse.message_good_match}
-            messageBad={apiResponse.message_bad_match}
-            exampleImageGood={apiResponse.example_image_good_match_url}
-            example_image_bad_match_url={apiResponse.example_image_bad_match_url} // 속성 이름 수정
-            onGoBack={handleGoBackToResult}
-          />
-        )}
+        {currentPage === 'styleCheckResult' &&
+          apiResponse &&
+          // 디버깅 로그 추가
+          (console.log('Rendering StyleCheckResultPage with clothesMatch:', apiResponse.clothes_personal_color_match),
+          (
+            <StyleCheckResultPage
+              personalColor={apiResponse.personal_color}
+              clothesMatch={apiResponse.clothes_personal_color_match}
+              messageGood={apiResponse.message_good_match}
+              messageBad={apiResponse.message_bad_match}
+              exampleImageGood={apiResponse.example_image_good_match_url}
+              example_image_bad_match_url={apiResponse.example_image_bad_match_url}
+              onGoBack={handleGoBackToResult}
+            />
+          ))}
       </main>
     </div>
   );
