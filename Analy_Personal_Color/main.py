@@ -28,8 +28,8 @@ def main():
     # 1) 기본 설정
     # ─────────────────────────────────────────────────────────────
     base_dir = "."  # 프로젝트 루트 폴더
-    INPUT_SELFIE_PATH = os.path.join(base_dir, "./input/input_face.jpeg")
-    GREEN_PAPER_PATH   = os.path.join(base_dir, "./input/input_paper.jpeg")
+    INPUT_SELFIE_PATH = os.path.join(base_dir, "input/eun_face1.jpeg")
+    GREEN_PAPER_PATH   = os.path.join(base_dir, "input/eun_paper3.jpeg")
 
     # ─────────────────────────────────────────────────────────────
     # 2) 1단계: 얼굴 피부 영역 추출
@@ -76,7 +76,7 @@ def main():
             face_mask_for_contour=extracted_face_skin_mask,
             roi_center=roi_center,
             roi_radius=roi_radius,
-            output_path=os.path.join(base_dir, "./result/face_result.png")
+            output_path=os.path.join(base_dir, "result/face_result.png")
         )
 
     # ─────────────────────────────────────────────────────────────
@@ -105,7 +105,7 @@ def main():
             if dom_colors:
                 print(f"추출된 주요 옷 색상 (BGR): {dom_colors}")
                 print("3) 옷 색상 분석 결과 시각화 시작...")
-                output_img_path = os.path.join(base_dir, "./result/clothes_result.png")
+                output_img_path = os.path.join(base_dir, "result/clothes_result.png")
                 display_clothes_analysis(
                     image_for_contour_display_bgr=input_for_clothes,
                     clothes_mask_display=clothes_mask,
@@ -115,7 +115,7 @@ def main():
                 )
             else:
                 print("옷에서 주요 색상을 추출하지 못했습니다. 마스크만 시각화합니다.")
-                output_mask_only = os.path.join(base_dir, "./result/clothes_result.png")
+                output_mask_only = os.path.join(base_dir, "result/clothes_result.png")
                 display_clothes_analysis(
                     image_for_contour_display_bgr=input_for_clothes,
                     clothes_mask_display=clothes_mask,
@@ -167,7 +167,7 @@ def main():
                 print(f"Predicted personal color tone: {predicted_tone} (distance: {tone_distance:.4f})")
 
                 print("3) 옷 색상 비율 분석 결과 시각화 시작...")
-                ratio_output = os.path.join(base_dir, "./result/clothes_result.png")
+                ratio_output = os.path.join(base_dir, "result/clothes_result.png")
                 display_clothes_analysis_with_ratio(
                     image_for_contour_display_bgr=input_for_clothes,
                     clothes_mask_display=clothes_mask,
@@ -179,7 +179,7 @@ def main():
                 )
             else:
                 print("옷에서 주요 색상 또는 비율을 추출하지 못했습니다.")
-                mask_only_ratio = os.path.join(base_dir, "./result/clothes_result.png")
+                mask_only_ratio = os.path.join(base_dir, "result/clothes_result.png")
                 # 실패 시에도 마스크만 시각화
                 fig, ax = plt.subplots(figsize=(5, 5))
                 ax.imshow(cv2.cvtColor(img_with_clothes, cv2.COLOR_BGR2RGB))
