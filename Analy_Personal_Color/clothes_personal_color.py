@@ -158,8 +158,8 @@ autumn_features = extract_tone_features(autumn_list)
 winter_features = extract_tone_features(winter_list)
 
 tone_features = {
-    "spring": spring_features,
-    "summer": summer_features,
-    "autumn": autumn_features,
-    "winter": winter_features
+    "Spring": spring_features,
+    "Summer": summer_features,
+    "Autumn": autumn_features,
+    "Winter": winter_features
 }
