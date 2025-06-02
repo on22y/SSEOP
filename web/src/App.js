@@ -7,7 +7,7 @@ import './App.css';
 
 // 중요: 이 API_ENDPOINT는 ngrok 실행 시마다 변경될 수 있습니다.
 // ngrok 실행 후 터미널에 나오는 Forwarding 주소로 업데이트해주세요.
-const API_ENDPOINT = 'https://a78c-210-178-1-5.ngrok-free.app/api/get_personal_and_clothes_tone'; // 실제 사용하시는 URL로 변경
+const API_ENDPOINT = 'https://10c7-210-178-1-5.ngrok-free.app/api/get_personal_and_clothes_tone'; // 실제 사용하시는 URL로 변경
 // 예시: const API_ENDPOINT = "https://YOUR_NGROK_SUBDOMAIN.ngrok-free.app/api/get_personal_and_clothes_tone";
 
 function App() {
