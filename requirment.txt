@@ -1,7 +1,0 @@
-opencv-python>=4.5
-numpy>=1.19
-matplotlib>=3.3
-scikit-learn>=0.24
-mediapipe>=0.8
-fastapi>=0.65
-uvicorn>=0.13
