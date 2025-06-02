@@ -10,6 +10,7 @@ function StyleCheckResultPage({
   onGoBack,
 }) {
   const isGoodMatch = clothesMatch; // API 응답에서 true/false로 온다고 가정
+  console.log('StyleCheckResultPage received clothesMatch:', clothesMatch);
 
   return (
     <div className="page-container style-check-result-page">

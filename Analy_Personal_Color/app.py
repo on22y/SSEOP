@@ -1,24 +1,43 @@
-
 # app.py
-
 import cv2
 import numpy as np
 import tempfile
 import os
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import StreamingResponse, PlainTextResponse
-from analysis import (
+from fastapi.middleware.cors import CORSMiddleware # CORS 미들웨어 임포트
+from analysis import ( # 이 모듈들이 현재 app.py와 같은 디렉토리에 있거나, Python 경로에 설정되어 있어야 합니다.
     estimate_true_skin_color,
     classify_personal_color,
     display_clothes_analysis_with_ratio,
 )
-from utils import get_face_skin_mask, extract_clothes_mask
+from utils import get_face_skin_mask, extract_clothes_mask # 이 모듈도 마찬가지입니다.
+# clothes_personal_color 모듈도 필요합니다.
+from clothes_personal_color import classify_tone_by_hsv, tone_features
 
 app = FastAPI(
     title="Human Interaction API",
     description="이미지를 업로드하면 실시간으로 얼굴 피부 보정/추정, 옷 색상 분석 결과를 PNG로 돌려줍니다.",
     version="0.1.0"
 )
+
+# --- CORS 설정 시작 ---
+origins = [
+    "http://localhost:3000",  # React 개발 서버 주소 (기본 포트)
+    # 만약 React 개발 서버 포트가 다르다면 수정해주세요.
+    # 예: "http://localhost:3001"
+    # 실제 배포된 프론트엔드 주소가 있다면 추가
+    # 예: "https://your-react-app-domain.com"
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True, # True로 설정하면 쿠키/인증 헤더 등을 허용합니다.
+    allow_methods=["*"],    # 모든 HTTP 메소드 (POST, GET 등)를 허용합니다.
+    allow_headers=["*"],    # 모든 요청 헤더를 허용합니다.
+)
+
 
  # --- /api/get_personal_and_clothes_tone 엔드포인트 ---
 @app.post("/api/get_personal_and_clothes_tone", response_class=PlainTextResponse, summary="퍼스널 컬러와 옷 컬러 톤을 콤마로 반환")

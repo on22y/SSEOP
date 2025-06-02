@@ -291,14 +291,14 @@ def classify_personal_color(estimated_skin_color_bgr):
 
     if v_scaled >= v_th:
         if b_star >= b_star_th:
-            result = "Spring warm bright" if s_scaled >= s_th else "Spring warm light"
+            result = "Spring" if s_scaled >= s_th else "Spring"
         else:
-            result = "Winter cool bright" if s_scaled >= s_th else "Summer cool light"
+            result = "Winter" if s_scaled >= s_th else "Summer"
     else:
         if b_star >= b_star_th:
-            result = "Autumn warm deep" if s_scaled >= s_th else "Autumn warm mute"
+            result = "Autumn" if s_scaled >= s_th else "Autumn"
         else:
-            result = "Winter cool deep" if s_scaled >= s_th else "Summer cool mute"
+            result = "Winter" if s_scaled >= s_th else "Summer"
 
     return result, color_values
 
