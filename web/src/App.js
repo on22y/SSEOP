@@ -195,7 +195,12 @@ function App() {
         <h1>퍼스널 컬러 진단</h1>
       </header>
       <main>
-        {isLoading && <div className="loading">분석 중입니다...</div>}
+        {isLoading && (
+          <div className="loading">
+            <div className="loading-spinner"></div>
+            분석 중입니다...
+          </div>
+        )}
         {error && (
           <div className="error-message">
             {error} <button onClick={() => setError('')}>닫기</button>

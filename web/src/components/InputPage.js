@@ -48,7 +48,9 @@ function InputPage({ onSubmit }) {
               ref={fileInput1Ref}
               required
             />
-            {preview1 && <img src={preview1} alt="Preview 1" className="image-preview" />}
+            <div className="inputpage_preview">
+              {preview1 && <img src={preview1} alt="Preview 1" className="image-preview" />}
+            </div>
           </div>
           <div>
             <label>A4용지를 들고 찍은 사진을 첨부해주세요.</label>
@@ -59,7 +61,9 @@ function InputPage({ onSubmit }) {
               ref={fileInput2Ref}
               required
             />
-            {preview2 && <img src={preview2} alt="Preview 2" className="image-preview" />}
+            <div className="inputpage_preview">
+              {preview2 && <img src={preview2} alt="Preview 2" className="image-preview" />}
+            </div>
           </div>
         </div>
         <button type="submit" className="submit-button">

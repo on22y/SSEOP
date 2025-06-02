@@ -50,7 +50,7 @@ const ResultPage = forwardRef(({ nickname, personalColor, onSaveImage, onStyleCh
           결과 이미지로 저장
         </button>
         <button onClick={onStyleCheck} className="action-button">
-          스타일 점검
+          현재 스타일 점검
         </button>
         <button onClick={onGoBack} className="action-button secondary">
           처음으로
