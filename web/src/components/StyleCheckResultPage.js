@@ -19,7 +19,9 @@ function StyleCheckResultPage({
   return (
     <div className="page-container style-check-result-page">
       <h2>스타일 점검 결과</h2>
-      <div className={`match-status ${isGoodMatch ? 'good' : 'bad'}`}>{isGoodMatch ? 'GOOD :)' : 'BAD :('}</div>
+      <div className={`match-status ${isGoodMatch ? 'good' : 'bad'}`}>
+        {isGoodMatch ? 'GOOD MATCHING!' : 'BAD MATCHING!'}
+      </div>
       <p className="match-message" style={{ whiteSpace: 'pre-line' }}>
         {isGoodMatch ? messageGood : messageBad}
       </p>

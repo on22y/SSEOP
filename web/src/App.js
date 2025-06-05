@@ -47,11 +47,9 @@ const apiValueToSeasonKey = {
   Summer: 'Summer',
   Autumn: 'Autumn',
   Winter: 'Winter',
-  // API가 "spring_warm" 등으로 응답하면 여기에 매핑 추가:
-  // "spring_warm": "Spring",
 };
 
-const API_ENDPOINT = 'https://10c7-210-178-1-5.ngrok-free.app/api/get_personal_and_clothes_tone'; // 실제 사용하시는 URL로 업데이트
+const API_ENDPOINT = 'https://10c7-210-178-1-5.ngrok-free.app/api/get_personal_and_clothes_tone';
 
 const personalColorKoreanMap = {
   Spring: '봄 웜톤',
@@ -107,7 +105,7 @@ function App() {
       const parts = responseText.split(',');
       if (parts.length !== 2 || !parts[0] || !parts[1]) {
         console.error('API 응답 분리 실패:', parts);
-        throw new Error('API 응답 형식이 올바르지 않습니다. (예: 봄웜,가을웜)');
+        throw new Error('API 응답 형식이 올바르지 않습니다.');
       }
 
       const personalColorApiValue = parts[0].trim();
@@ -133,9 +131,9 @@ function App() {
         personal_color_api_value: personalColorApiValue,
         clothes_personal_color_match: isMatch,
         recommended_clothes_images: recommendedImportedImages, // ResultPage와 StyleCheckResultPage 모두 이 배열 사용
-        example_image_good_match_url: '', // 필요하다면 다른 용도로 사용하거나 제거
-        example_image_bad_match_url: '', // 필요하다면 다른 용도로 사용하거나 제거
-        recommended_clothes_images: recommendedImportedImages,
+        example_image_good_match_url: '', // 필요 시 사용
+        example_image_bad_match_url: '', // 필요 시 사용
+        recommended_clothes_images: recommendedImportedImages, // 이 배열을 ResultPage와 StyleCheckResultPage에 전달
         message_good_match: `당신의 퍼스널컬러대로 잘 입으셨네요!\n${personalColorKorean}에 맞는 옷 몇 가지를 추천해드릴게요.`,
         message_bad_match: `당신의 퍼스널컬러와 매칭이 안됩니다!\n${personalColorKorean}에 맞는 옷 몇 가지를 추천해드릴게요.`,
       };
@@ -214,6 +212,7 @@ function App() {
             ref={resultPageRef}
             nickname={nickname}
             personalColor={apiResponse.personal_color}
+            seasonKeyForPalette={apiResponse.personal_color_api_value} // <<< 영문 계절 키 전달
             recommendedColorsImage={apiResponse.recommended_colors_image_url}
             onSaveImage={handleSaveImage}
             onStyleCheck={handleStyleCheck}

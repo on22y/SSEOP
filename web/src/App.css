@@ -239,3 +239,12 @@ main {
   display: flex;
   justify-content: space-around;
 }
+
+.recommended-cloth-image {
+  width: 120px;
+  height: 150px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
