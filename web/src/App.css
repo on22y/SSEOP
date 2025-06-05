@@ -4,7 +4,7 @@ body {
   padding: 0;
   background-color: #f4f4f4;
   color: #333;
-  line-height: 1.6;
+  line-height: 1.4;
 }
 
 .App {
@@ -177,7 +177,6 @@ main {
 
 .result-section {
   margin-bottom: 25px;
-  padding-bottom: 15px;
   border-bottom: 1px dashed #eee;
 }
 .result-section:last-child {
