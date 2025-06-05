@@ -378,5 +378,3 @@ uvicorn>=0.13
   2. `corrected_selfie.jpg`: 화이트 밸런스 보정이 적용된 셀카  
   3. `clothes_mask.png`: GrabCut으로 추출된 의류 영역 마스크  
   4. `clothes_analysis.png`: 의류 대표 색상 및 비율 시각화 (파이 차트 + 색상 칩)  
-
-이 README를 참고하여 저장소를 구성하고, GitHub에 등록하시면 프로젝트의 개요와 사용법을 한눈에 확인할 수 있습니다.
