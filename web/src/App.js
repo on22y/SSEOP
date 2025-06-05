@@ -211,9 +211,8 @@ function App() {
           <ResultPage
             ref={resultPageRef}
             nickname={nickname}
-            personalColor={apiResponse.personal_color}
+            personalColor={apiResponse.personal_color_api_value}
             seasonKeyForPalette={apiResponse.personal_color_api_value} // <<< 영문 계절 키 전달
-            recommendedColorsImage={apiResponse.recommended_colors_image_url}
             onSaveImage={handleSaveImage}
             onStyleCheck={handleStyleCheck}
             onGoBack={handleGoBackToInput}
