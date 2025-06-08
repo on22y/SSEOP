@@ -63,7 +63,7 @@ main {
 
 .form-group input[type='text'],
 .form-group input[type='file'] {
-  width: calc(100% - 22px); /* padding 고려 */
+  width: calc(100% - 22px);
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
@@ -78,11 +78,11 @@ main {
 .image-upload-group {
   display: flex;
   justify-content: space-between;
-  gap: 20px; /* 이미지 업로드 간 간격 */
+  gap: 20px;
 }
 
 .image-upload-group > div {
-  flex: 1; /* 각 업로드 영역이 공간을 동일하게 차지 */
+  flex: 1;
 }
 
 .image-preview {
@@ -92,7 +92,7 @@ main {
   border: 1px solid #ddd;
   padding: 5px;
   border-radius: 4px;
-  max-height: 200px; /* 미리보기 이미지 최대 높이 */
+  max-height: 200px;
 }
 
 .submit-button,
@@ -139,10 +139,9 @@ main {
   margin-right: 10px;
 }
 
-/* 회전 애니메이션 정의 */
 @keyframes spin {
   to {
-    transform: rotate(360deg); /* 360도 회전 */
+    transform: rotate(360deg);
   }
 }
 
@@ -165,13 +164,10 @@ main {
   cursor: pointer;
 }
 
-/* Result Page Specifics */
 .result-page .result-content {
-  /* 캡처될 내용 부분 */
-  padding: 20px; /* 내용에 패딩을 줍니다 */
+  padding: 20px;
 }
 .result-page .result-actions {
-  /* 버튼들은 패딩 밖에 */
   margin-top: 20px;
 }
 
@@ -203,7 +199,6 @@ main {
   margin-top: 10px;
 }
 
-/* Style Check Result Page Specifics */
 .style-check-result-page .match-status {
   font-size: 2.5em;
   font-weight: bold;

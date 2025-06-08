@@ -5,7 +5,7 @@ import StyleCheckResultPage from './components/StyleCheckResultPage';
 import html2canvas from 'html2canvas';
 import './App.css';
 
-// Spring Images - 실제 이미지 파일 경로와 확장자를 정확히 확인하세요.
+// Spring Images
 import spring1 from './image/spring_clothes/spring1.jpg';
 import spring2 from './image/spring_clothes/spring2.jpg';
 import spring3 from './image/spring_clothes/spring3.jpg';
@@ -33,7 +33,7 @@ import winter3 from './image/winter_clothes/winter3.jpg';
 import winter4 from './image/winter_clothes/winter4.jpg';
 import winter5 from './image/winter_clothes/winter5.jpg';
 
-// import된 이미지들을 계절별로 묶음
+// 계절별로 묶음
 const clothesImagesBySeason = {
   Spring: [spring1, spring2, spring3, spring4, spring5],
   Summer: [summer1, summer2, summer3, summer4, summer5],
@@ -41,7 +41,6 @@ const clothesImagesBySeason = {
   Winter: [winter1, winter2, winter3, winter4, winter5],
 };
 
-// API 응답 값 (예: "Spring")을 위 객체들의 키로 사용하기 위한 매핑
 const apiValueToSeasonKey = {
   Spring: 'Spring',
   Summer: 'Summer',
@@ -130,10 +129,10 @@ function App() {
         personal_color: personalColorKorean,
         personal_color_api_value: personalColorApiValue,
         clothes_personal_color_match: isMatch,
-        recommended_clothes_images: recommendedImportedImages, // ResultPage와 StyleCheckResultPage 모두 이 배열 사용
-        example_image_good_match_url: '', // 필요 시 사용
-        example_image_bad_match_url: '', // 필요 시 사용
-        recommended_clothes_images: recommendedImportedImages, // 이 배열을 ResultPage와 StyleCheckResultPage에 전달
+        recommended_clothes_images: recommendedImportedImages,
+        example_image_good_match_url: '',
+        example_image_bad_match_url: '',
+        recommended_clothes_images: recommendedImportedImages,
         message_good_match: `당신의 퍼스널컬러대로 잘 입으셨네요!\n${personalColorKorean}에 맞는 옷 몇 가지를 추천해드릴게요.`,
         message_bad_match: `당신의 퍼스널컬러와 매칭이 안됩니다!\n${personalColorKorean}에 맞는 옷 몇 가지를 추천해드릴게요.`,
       };
@@ -212,7 +211,7 @@ function App() {
             ref={resultPageRef}
             nickname={nickname}
             personalColor={apiResponse.personal_color_api_value}
-            seasonKeyForPalette={apiResponse.personal_color_api_value} // <<< 영문 계절 키 전달
+            seasonKeyForPalette={apiResponse.personal_color_api_value}
             onSaveImage={handleSaveImage}
             onStyleCheck={handleStyleCheck}
             onGoBack={handleGoBackToInput}
